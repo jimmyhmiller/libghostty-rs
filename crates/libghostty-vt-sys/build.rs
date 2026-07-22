@@ -3,8 +3,13 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 /// Pinned ghostty commit. Update this to pull a newer version.
+///
+/// jim-editor fork: bumped to a ghostty-master rev that requires zig 0.16.0
+/// (ghostty went 0.15.2 -> 0.16.0 in e8525c0fd, 2026-07-21). The VT C API
+/// (`vt.h`) is unchanged, so the bindings in this rev (d9dbd94) compile and
+/// link against it as-is. Revert to upstream once libghostty-rs itself bumps.
 const GHOSTTY_REPO: &str = "https://github.com/ghostty-org/ghostty.git";
-const GHOSTTY_COMMIT: &str = "6590196661f769dd8f2b3e85d6c98262c4ec5b3b";
+const GHOSTTY_COMMIT: &str = "7aa9591746ffa4d2eee458960c76554352832595";
 
 #[derive(Clone, Copy)]
 enum LinkMode {
